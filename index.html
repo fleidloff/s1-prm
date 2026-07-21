@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>S-1 Patch Explorer</title>
+  <meta name="description" content="Explore Roland AIRA Compact S-1 .PRM patches and re-enter them by hand." />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">S-1</span>
+      <div>
+        <h1>Patch Explorer</h1>
+        <p class="tagline">Read a Roland S-1 <code>.PRM</code> and dial it in by hand.</p>
+      </div>
+    </div>
+    <div class="selector">
+      <label>Bank
+        <select id="bank"></select>
+      </label>
+      <label>Pattern
+        <select id="pattern"></select>
+      </label>
+      <div class="nav">
+        <button id="prev" title="Previous patch">‹</button>
+        <button id="next" title="Next patch">›</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <span id="patchmeta" class="patchmeta"></span>
+    <div class="toolbar-right">
+      <label class="chk"><input type="checkbox" id="showAdvanced" /> Show motion/advanced</label>
+      <label class="chk"><input type="checkbox" id="onlySet" /> Only non-default</label>
+    </div>
+  </div>
+
+  <main id="cards" class="cards"></main>
+
+  <footer class="foot">
+    <p>
+      Continuous values are stored <strong>0–255</strong> on the S-1 (shown as a dial %, with the raw value beside it).
+      Labels marked <span class="qbadge" title="unconfirmed">?</span> are best-effort decodings not confirmed in official docs — trust the raw value.
+      Interpretation compiled from the S-1 Owner's Manual v1.02 &amp; MIDI implementation.
+    </p>
+  </footer>
+
+  <div id="tip" class="tip" hidden></div>
+
+  <script src="js/patches.js"></script>
+  <script src="js/params.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
